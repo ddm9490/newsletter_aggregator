@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: newsletter-dashboard
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py  # 실행 파일명이 app.py가 아니라면 변경해주세요
