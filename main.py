@@ -1,4 +1,5 @@
 import base64
+import os
 import gradio as ui  # gr 대신 명시적 ui 네이밍 사용 (Gradio 규칙 준수)
 import gradio as gr
 from google.oauth2.credentials import Credentials
@@ -131,7 +132,7 @@ def on_summary_select(selected, summary_data_state):
     return html, gr.update(value=None)  # 상대방 드롭다운의 선택을 해제(None)
 
 
-with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", secondary_hue="slate"), title="뉴스레터 대시보드 ☕") as demo:
+with gr.Blocks(title="뉴스레터 대시보드 ☕") as demo:
     
     data_store = gr.State(INITIAL_DATA)
     summary_data_store = gr.State(SUMMARY_INITIAL_DATA)
@@ -189,4 +190,12 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", secondary_hue="slat
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    # Render가 지정해주는 포트가 있으면 그걸 쓰고, 없으면 기본 7860 포트를 씁니다.
+    server_port = int(os.environ.get("PORT", 7860))
+    
+    # 1번 경고 해결(theme 이사) + 2번 포트 에러 해결(server_name, port 지정)
+    demo.launch(
+        server_name="0.0.0.0", 
+        server_port=server_port,
+        theme=gr.themes.Default(primary_hue="indigo", secondary_hue="slate")
+    )
