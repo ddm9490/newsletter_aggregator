@@ -193,9 +193,17 @@ if __name__ == "__main__":
     # Render가 지정해주는 포트가 있으면 그걸 쓰고, 없으면 기본 7860 포트를 씁니다.
     server_port = int(os.environ.get("PORT", 7860))
     
+    try:
+        my_user = os.environ.get("DASHBOARD_USER")
+        my_pass = os.environ.get("DASHBOARD_PASS") # 환경변수 없을 때 예비용
+    except Exception as e:
+        print(f"오류 발생 : {e}")
+
     # 1번 경고 해결(theme 이사) + 2번 포트 에러 해결(server_name, port 지정)
     demo.launch(
         server_name="0.0.0.0", 
         server_port=server_port,
-        theme=gr.themes.Default(primary_hue="indigo", secondary_hue="slate")
+        theme=gr.themes.Default(primary_hue="indigo", secondary_hue="slate"),
+        auth=(my_user,my_pass),
+        auth_message="뉴스레터 대시보드 접근을 위해 로그인하세요. ☕"
     )
